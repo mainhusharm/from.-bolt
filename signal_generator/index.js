@@ -2,15 +2,21 @@ const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
 const ProfessionalSMCEngine = require('./pine_translator');
+require('dotenv').config({ path: __dirname + '/.env' });
 
 const app = express();
-const port = 5005;
-let FMP_API_KEY = 'UjCJfQmCbeDxXcMQnoWGibtSWq1kbG9a'; // Replace with your actual API key
+const port = Number(process.env.PORT) || 5005;
+let FMP_API_KEY = process.env.FMP_API_KEY || 'UjCJfQmCbeDxXcMQnoWGibtSWq1kbG9a';
 
 const smcEngine = new ProfessionalSMCEngine();
 
 app.use(cors());
 app.use(express.json());
+
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
 
 // =================================================================
 // RECOMMENDED TRADES IDENTIFICATION SYSTEM FOR CLINE

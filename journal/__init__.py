@@ -51,6 +51,10 @@ def create_app(config_object='journal.config.DevelopmentConfig'):
     app.register_blueprint(plan_generation_bp, url_prefix='/api')
     app.register_blueprint(account_bp, url_prefix='/api/accounts')
 
+    @app.route('/health', methods=['GET'])
+    def health():
+        return jsonify({"status": "ok"}), 200
+
     @app.route('/', defaults={'path': ''})
     @app.route('/<path:path>')
     def serve(path):

@@ -2,7 +2,7 @@ const express = require('express');
 const http = require('http');
 const { Server } = require("socket.io");
 const { GoogleGenerativeAI } = require("@google/generative-ai");
-require('dotenv').config();
+require('dotenv').config({ path: __dirname + '/.env' });
 
 const app = express();
 const server = http.createServer(app);
@@ -12,9 +12,15 @@ const io = new Server(server, {
   }
 });
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const GEMINI_KEY = process.env.GEMINI_API_KEY;
+const genAI = GEMINI_KEY ? new GoogleGenerativeAI(GEMINI_KEY) : null;
 
 app.use(express.json());
+
+// Health check
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
 
 // Store trade data in memory for this example
 const trades = {
@@ -64,6 +70,13 @@ io.on('connection', (socket) => {
 
     // Get AI response
     try {
+      if (!genAI) {
+        const aiMessage = { text: "AI analysis is disabled in dev (no GEMINI_API_KEY).", timestamp: new Date().toISOString(), sender: 'mentor' };
+        trade.messages.push(aiMessage);
+        aiMessage.id = trade.messages.length;
+        io.to(tradeId).emit('newMessage', aiMessage);
+        return;
+      }
       const model = genAI.getGenerativeModel({ model: "gemini-pro" });
       const chat = model.startChat({
         history: trade.messages.map(msg => ({
@@ -98,7 +111,7 @@ io.on('connection', (socket) => {
   });
 });
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5008;
 server.listen(PORT, () => {
   console.log(`Trade mentor service listening on port ${PORT}`);
 });
