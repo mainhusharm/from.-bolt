@@ -3,30 +3,103 @@
   font-family: Arial, sans-serif;
 }
 
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
 .tickets-section, .faq-section {
   margin-bottom: 40px;
 }
 
-table {
+/* Table styling */
+.tickets-table {
   width: 100%;
   border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
 }
 
-th, td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: left;
+.tickets-table thead th {
+  background-color: #f3f4f6;
+  color: #111827;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px;
 }
 
-th {
-  background-color: #f2f2f2;
+.tickets-table tbody td {
+  border-top: 1px solid #f3f4f6;
+  padding: 12px;
 }
 
+.tickets-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.tickets-table tbody tr:hover {
+  background-color: #eef2ff;
+  transition: background-color 0.15s ease-in-out;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-badge.open {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.status-badge.in-progress {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.status-badge.closed {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* FAQ */
 ul {
   list-style-type: none;
   padding: 0;
 }
 
-li {
-  margin-bottom: 10px;
+.faq-item {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.faq-question {
+  display: block;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.faq-answer {
+  margin: 0;
+  color: #374151;
 }

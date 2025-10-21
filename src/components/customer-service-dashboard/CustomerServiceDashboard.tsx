@@ -4,13 +4,29 @@ import { Ticket, Faq } from './types';
 import './styles.css';
 
 const CustomerServiceDashboard: React.FC = () => {
+  const getStatusClass = (status: Ticket['status']) => {
+    switch (status) {
+      case 'Open':
+        return 'status-badge open';
+      case 'In Progress':
+        return 'status-badge in-progress';
+      case 'Closed':
+        return 'status-badge closed';
+      default:
+        return 'status-badge';
+    }
+  };
+
   return (
     <div className="dashboard-container">
-      <h1>Customer Service Dashboard</h1>
+      <div className="dashboard-header">
+        <h1>Customer Service Dashboard</h1>
+        <p className="subtitle">Monitor active tickets and browse common questions</p>
+      </div>
 
       <div className="tickets-section">
         <h2>Active Tickets</h2>
-        <table>
+        <table className="tickets-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -26,8 +42,10 @@ const CustomerServiceDashboard: React.FC = () => {
                 <td>{ticket.id}</td>
                 <td>{ticket.subject}</td>
                 <td>{ticket.customer}</td>
-                <td>{ticket.status}</td>
-                <td>{ticket.lastUpdate}</td>
+                <td>
+                  <span className={getStatusClass(ticket.status)}>{ticket.status}</span>
+                </td>
+                <td>{new Date(ticket.lastUpdate).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
@@ -38,9 +56,9 @@ const CustomerServiceDashboard: React.FC = () => {
         <h2>Frequently Asked Questions</h2>
         <ul>
           {faqs.map((faq: Faq) => (
-            <li key={faq.id}>
-              <strong>{faq.question}</strong>
-              <p>{faq.answer}</p>
+            <li key={faq.id} className="faq-item">
+              <strong className="faq-question">{faq.question}</strong>
+              <p className="faq-answer">{faq.answer}</p>
             </li>
           ))}
         </ul>
