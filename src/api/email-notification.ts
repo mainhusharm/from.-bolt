@@ -182,6 +182,11 @@ export default async function handler(
     return response.status(405).json({ error: 'Method not allowed' });
   }
 
+  // In local/dev, optionally disable actual email sending
+  if (process.env.DISABLE_EMAILS === 'true') {
+    return response.status(200).json({ success: true, message: 'Emails are disabled in this environment' });
+  }
+
   const paymentData: PaymentNotificationData = request.body;
 
   // Validate required fields
@@ -227,11 +232,12 @@ export default async function handler(
       emailsSent: emailPromises.length
     });
 
-  } catch (error) {
-    console.error('Email notification error:', error);
+  } catch (err) {
+    console.error('Email notification error:', err);
+    const details = err instanceof Error ? err.message : 'Unknown error';
     return response.status(500).json({
       error: 'Failed to send email notifications',
-      details: (error as any).message
+      details
     });
   }
 }

@@ -10,19 +10,29 @@ const io = socketIo(server);
 const { listenForEmails } = require('./services/emailService');
 const { configureWebRTC } = require('./services/webrtcService');
 
-const PORT = process.env.CS_API_PORT || 5000;
+const PORT = process.env.CS_API_PORT || 5007;
 
 // Middleware
 app.use(express.json());
 app.use(express.static('public'));
 
+// Health check
+app.get('/health', (req, res) => {
+    res.json({ status: 'ok' });
+});
+
 // Database Connection
-mongoose.connect(process.env.CS_DB_CONNECTION, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-})
-.then(() => console.log('Customer service database connected'))
-.catch(err => console.error('Database connection error:', err));
+const connStr = process.env.CS_DB_CONNECTION;
+if (connStr) {
+    mongoose.connect(connStr, {
+        useNewUrlParser: true,
+        useUnifiedTopology: true,
+    })
+    .then(() => console.log('Customer service database connected'))
+    .catch(err => console.error('Database connection error:', err));
+} else {
+    console.log('CS_DB_CONNECTION not set; skipping MongoDB connection for local dev.');
+}
 
 // API Routes
 app.use('/api/auth', require('./routes/auth'));
